@@ -1,0 +1,167 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* BODY */
+body {
+    background: linear-gradient(135deg, #0e0e0e, #1a1a1a);
+    color: #e5e5e5;
+    min-height: 100vh;
+}
+
+/* HEADER */
+header {
+    background: #121212;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 3px solid #1f2937;
+}
+
+header h1 {
+    color: #ffffff;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #9ca3af;
+    margin-top: 5px;
+}
+
+/* NAVBAR */
+nav {
+    background: #0f172a;
+    padding: 12px 0;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #1f2937;
+}
+
+nav a {
+    color: #cbd5e1;
+    margin: 0 18px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    padding-bottom: 4px;
+    transition: all 0.2s ease;
+}
+
+nav a:hover {
+    color: #38bdf8;
+    border-bottom: 2px solid #38bdf8;
+}
+
+nav a.active {
+    color: #38bdf8;
+    border-bottom: 2px solid #38bdf8;
+}
+
+/* MAIN CONTENT */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 40px 25px;
+    background: #111827;
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.6);
+}
+
+/* SECTIONS */
+.page {
+    display: none;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.page:target {
+    display: block;
+}
+
+#home {
+    display: block;
+}
+
+/* TEXT */
+h2 {
+    color: #f9fafb;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: #93c5fd;
+    margin-top: 25px;
+}
+
+p {
+    line-height: 1.6;
+    color: #d1d5db;
+}
+
+/* LISTS */
+ul {
+    list-style: none;
+    margin-top: 15px;
+}
+
+ul li {
+    padding: 10px;
+    margin-bottom: 8px;
+    background: #1f2937;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+ul li:hover {
+    background: #273549;
+}
+
+/* LINKS */
+a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #7dd3fc;
+}
+
+/* FOOTER */
+footer {
+    background: #0f172a;
+    text-align: center;
+    padding: 15px;
+    color: #9ca3af;
+    border-top: 1px solid #1f2937;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SCROLLBAR */
+body::-webkit-scrollbar {
+    width: 8px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: #374151;
+    border-radius: 4px;
+}
+
+body::-webkit-scrollbar-track {
+    background: #0b0b0b;
+}

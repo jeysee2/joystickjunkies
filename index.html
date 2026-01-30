@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joystick Junkies</title>
+  <style>
+    /* Reset & font */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at center, #0a0a0a 0%, #1a1a1a 80%),
+        url('https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=1470&q=80')
+          center/cover no-repeat fixed;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Overlay for readability */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: -1;
+    }
+
+    h1, h2 {
+      color: #00fff7;
+      text-shadow:
+        0 0 5px #00fff7,
+        0 0 10px #00fff7,
+        0 0 20px #00fff7,
+        0 0 40px #00fff7;
+    }
+
+    h3 {
+      color: #00d9d9;
+      margin-top: 1.5em;
+      text-shadow:
+        0 0 3px #00d9d9,
+        0 0 6px #00d9d9;
+    }
+
+    header {
+      background-color: #000c12cc;
+      padding: 25px 10px;
+      text-align: center;
+      border-bottom: 2px solid #00fff7;
+      user-select: none;
+    }
+
+    nav {
+      background-color: #050e14cc;
+      padding: 12px 0;
+      text-align: center;
+      border-bottom: 1px solid #00fff7;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: #7ef9ff;
+      margin: 0 22px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      position: relative;
+      padding: 5px 0;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #00fff7;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: #00fff7;
+    }
+
+    nav a:hover::after,
+    nav a:focus::after {
+      width: 100%;
+    }
+
+    nav a.active {
+      color: #00fff7;
+      font-weight: 900;
+    }
+
+    .container {
+      padding: 50px 20px;
+      max-width: 900px;
+      margin: 20px auto;
+      background: rgba(0, 255, 247, 0.1);
+      border-radius: 12px;
+      box-shadow:
+        0 0 10px #00fff7cc,
+        0 0 30px #00fff7bb inset;
+      transition: opacity 0.6s ease;
+      min-height: 60vh;
+      color: #d0f0f5;
+    }
+
+    .page {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .page:target {
+      display: block;
+      opacity: 1;
+    }
+
+    #home {
+      display: block;
+      opacity: 1;
+    }
+
+    ul {
+      list-style: none;
+      font-size: 1.15rem;
+      margin-top: 20px;
+      padding-left: 0;
+    }
+
+    ul li {
+      padding: 10px 0;
+      border-bottom: 1px solid #00fff7aa;
+    }
+
+    footer {
+      background-color: #050e14cc;
+      text-align: center;
+      padding: 18px 0;
+      border-top: 2px solid #00fff7;
+      font-size: 0.9rem;
+      color: #7ef9ff;
+      user-select: none;
+      margin-top: 40px;
+      flex-shrink: 0;
+    }
+
+    a {
+      color: #00fff7;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #7ef9ff;
+    }
+
+    body::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    body::-webkit-scrollbar-track {
+      background: #111;
+    }
+
+    body::-webkit-scrollbar-thumb {
+      background: #00fff7;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Joystick Junkies</h1>
+  <p>Your Ultimate Gaming Hub</p>
+</header>
+
+<nav>
+  <a href="#home" id="nav-home" class="active">Home</a>
+  <a href="#about" id="nav-about">About</a>
+  <a href="#games" id="nav-games">Games</a>
+  <a href="#contact" id="nav-contact">Contact</a>
+</nav>
+
+<div class="container">
+
+  <section id="home" class="page" tabindex="0">
+    <h2>Welcome to Joystick Junkies</h2>
+    <p>
+      Step into the world of Joystick Junkies — your go-to gaming hub designed
+      for players, creators, and enthusiasts. Whether you're here to discover
+      new games or learn web development through fun projects, you’re in the right place.
+    </p>
+
+    <h3>Why Gaming Matters</h3>
+    <p>
+      Gaming is more than entertainment — it builds problem-solving skills,
+      teamwork, and creativity. It connects communities worldwide and inspires
+      new ways of thinking.
+    </p>
+
+    <h3>What You’ll Find Here</h3>
+    <ul>
+      <li>Reviews and insights on popular games</li>
+      <li>Simple web development tutorials and projects</li>
+      <li>Tips for leveling up your gaming and coding skills</li>
+      <li>A space to share and grow with fellow gamers</li>
+    </ul>
+
+    <h3>Explore the Site</h3>
+    <p>
+      Use the menu above to learn more About us, browse the Games we love,
+      or Contact us for questions and collaborations. Ready to start your adventure?
+      Let’s go!
+    </p>
+  </section>
+
+  <section id="about" class="page" tabindex="0">
+    <h2>About Us</h2>
+    <p>
+      Joystick Junkies is a student project made to showcase web development
+      skills using HTML and CSS. This website focuses on gaming culture and design.
+    </p>
+  </section>
+
+  <section id="games" class="page" tabindex="0">
+    <h2>Popular Games</h2>
+    <ul>
+        <li>🎮 <a href="https://m.mobilelegends.com/" target="_blank">Mobile Legends</a></li>
+        <li>🎮 <a href="https://www.callofduty.com/" target="_blank">Call of Duty</a></li>
+        <li>🎮 <a href="https://playvalorant.com/" target="_blank">Valorant</a></li>
+        <li>🎮 <a href="https://www.minecraft.net/" target="_blank">Minecraft</a></li>
+        <li>🎮 <a href="https://nba.2k.com/" target="_blank">NBA 2K</a></li>
+      </ul>
+      
+  </section>
+
+  <section id="contact" class="page" tabindex="0">
+    <h2>Contact</h2>
+    <p>
+      📧 Email:
+      <a href="mailto:altoverosjohn@mipss.edu.ph">altoverosjohn@mipss.edu.ph</a>
+    </p>
+    <p>
+      📘 Facebook:
+      <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer">John Carl B. Altoveros</a>
+    </p>
+    <p>📍 Location: Philippines</p>
+  </section>
+
+</div>
+
+<footer>
+  <p>© 2025 Joystick Junkies</p>
+</footer>
+
+<script>
+  // Highlight active nav link on click for better UX
+  const navLinks = document.querySelectorAll('nav a');
+
+  function setActiveLink() {
+    navLinks.forEach(link => link.classList.remove('active'));
+    const hash = window.location.hash || '#home';
+    const activeLink = document.querySelector(`nav a[href="${hash}"]`);
+    if (activeLink) activeLink.classList.add('active');
+  }
+
+  window.addEventListener('hashchange', setActiveLink);
+  window.addEventListener('load', setActiveLink);
+</script>
+
+</body>
+</html>
